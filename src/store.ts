@@ -26,6 +26,8 @@ type Store = AppState & {
   resetGroups: () => void
   /** Clear knockout-bracket picks; leaves group-stage results. */
   resetBracket: () => void
+  /** Replace all picks with a decoded shared set (pre-filtered against real results). */
+  importPredictions: (imported: AppState) => void
 }
 
 export const useStore = create<Store>()(
@@ -71,6 +73,13 @@ export const useStore = create<Store>()(
 
       resetGroups: () => set({ predictions: {}, predScores: {} }),
       resetBracket: () => set({ bracketPredictions: {} }),
+
+      importPredictions: (imported) =>
+        set({
+          predictions: { ...imported.predictions },
+          predScores: { ...imported.predScores },
+          bracketPredictions: { ...imported.bracketPredictions },
+        }),
     }),
     {
       name: 'wc2026-prediction',

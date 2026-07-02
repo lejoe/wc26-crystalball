@@ -195,6 +195,20 @@ button {
 .reset-link:hover:not(:disabled) { border-color: var(--out); color: #ff7b7e; }
 .reset-link:disabled { opacity: 0.4; cursor: default; }
 
+.share-btn {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+.share-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.share-btn:disabled { opacity: 0.4; cursor: default; }
+
 .app-footer {
   margin: 40px 0 8px;
   padding-top: 16px;
