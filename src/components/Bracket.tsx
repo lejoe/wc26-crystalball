@@ -9,7 +9,7 @@ import { useLayoutEffect, useRef, useState, type Ref } from 'react'
 import { ChampionConfetti } from './ChampionConfetti'
 import { kickoffParts, useNow } from '../utils/datetime'
 
-type PopSide = 'left' | 'right'
+type PopSide = 'left' | 'right' | 'bottom'
 
 type Props = {
   views: Record<number, MatchView>
@@ -37,12 +37,14 @@ function Slot({
   side,
   matchView,
   popSide,
+  focusTeam,
 }: {
   view: SlotView
   matchId: number
   side: Side
   matchView: MatchView
   popSide: PopSide
+  focusTeam?: string
 }) {
   const setWinner = useStore((s) => s.setWinner)
 
@@ -62,7 +64,7 @@ function Slot({
 
   const box = (
     <div
-      className={`slot ${locked ? '' : 'clickable'} ${winnerCls} ${entryCls} ${isEliminated ? 'eliminated' : ''}`}
+      className={`slot ${locked ? '' : 'clickable'} ${winnerCls} ${entryCls} ${isEliminated ? 'eliminated' : ''} ${focusTeam && view.team === focusTeam ? 'slot-focus' : ''}`}
       onClick={() => {
         if (locked) return
         setWinner(matchId, isWinner ? null : side)
@@ -179,7 +181,20 @@ function BracketDate({ kickoff, hasResult, resultTag, now }: { kickoff: string; 
   )
 }
 
-function MatchCard({ matchView, final, popSide, now }: { matchView: MatchView; final?: boolean; popSide: PopSide; now: Date }) {
+export function MatchCard({
+  matchView,
+  final,
+  popSide,
+  now,
+  focusTeam,
+}: {
+  matchView: MatchView
+  final?: boolean
+  popSide: PopSide
+  now: Date
+  /** Highlight this team's slot (used by the focused journey mini-bracket). */
+  focusTeam?: string
+}) {
   const def = MATCH_BY_ID[matchView.def.id]
   const result = BRACKET_RESULTS[def.id]
   // Penalties imply extra time, so a shootout reads "pens"; a goal-decided ET reads "a.e.t.".
@@ -187,8 +202,8 @@ function MatchCard({ matchView, final, popSide, now }: { matchView: MatchView; f
   return (
     <div className={`match ${final ? 'match-final' : ''}`}>
       <BracketDate kickoff={def.kickoff} hasResult={def.id in BRACKET_RESULTS} resultTag={resultTag} now={now} />
-      <Slot view={matchView.a} matchId={def.id} side="a" matchView={matchView} popSide={popSide} />
-      <Slot view={matchView.b} matchId={def.id} side="b" matchView={matchView} popSide={popSide} />
+      <Slot view={matchView.a} matchId={def.id} side="a" matchView={matchView} popSide={popSide} focusTeam={focusTeam} />
+      <Slot view={matchView.b} matchId={def.id} side="b" matchView={matchView} popSide={popSide} focusTeam={focusTeam} />
     </div>
   )
 }
