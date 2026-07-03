@@ -42,4 +42,10 @@ export const BRACKET_RESULTS: Record<number, BracketResult> = {
   81: { hs: 2, as: 0 },
   // R32 #82 — Belgium (G1, slot a) 3–2 Senegal (I3/T82, slot b) after extra time
   82: { hs: 3, as: 2, aet: true },
+  // R32 #83 — Portugal (K2, slot a) 2–1 Croatia (L2, slot b)
+  83: { hs: 2, as: 1 },
+  // R32 #84 — Spain (H1, slot a) 3–0 Austria (J2, slot b)
+  84: { hs: 3, as: 0 },
+  // R32 #85 — Switzerland (B1, slot a) 2–0 Algeria (J3/T85, slot b)
+  85: { hs: 2, as: 0 },
 }
