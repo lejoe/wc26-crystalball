@@ -48,4 +48,26 @@ export const BRACKET_RESULTS: Record<number, BracketResult> = {
   84: { hs: 3, as: 0 },
   // R32 #85 — Switzerland (B1, slot a) 2–0 Algeria (J3/T85, slot b)
   85: { hs: 2, as: 0 },
+  // R32 #86 — Argentina (J1, slot a) 3–2 Cabo Verde (H2, slot b) after extra time
+  86: { hs: 3, as: 2, aet: true },
+  // R32 #87 — Colombia (K1, slot a) 1–0 Ghana (L3/T87, slot b)
+  87: { hs: 1, as: 0 },
+  // R32 #88 — Australia (D2, slot a) 1–1 Egypt (G2, slot b), Egypt win 4–2 on pens
+  88: { hs: 1, as: 1, aet: true, pens: { a: 2, b: 4 } },
+  // R16 #89 — Paraguay (W74, slot a) 0–1 France (W77, slot b)
+  89: { hs: 0, as: 1 },
+  // R16 #90 — Canada (W73, slot a) 0–3 Morocco (W75, slot b)
+  90: { hs: 0, as: 3 },
+  // R16 #91 — Brazil (W76, slot a) 1–2 Norway (W78, slot b) after extra time
+  91: { hs: 1, as: 2, aet: true },
+  // R16 #92 — Mexico (W79, slot a) 2–3 England (W80, slot b) after extra time
+  92: { hs: 2, as: 3, aet: true },
+  // R16 #93 — Portugal (W83, slot a) 0–1 Spain (W84, slot b)
+  93: { hs: 0, as: 1 },
+  // R16 #94 — United States (W81, slot a) 1–4 Belgium (W82, slot b)
+  94: { hs: 1, as: 4 },
+  // R16 #95 — Argentina (W86, slot a) 3–2 Egypt (W88, slot b)
+  95: { hs: 3, as: 2 },
+  // R16 #96 — Switzerland (W85, slot a) 0–0 Colombia (W87, slot b), Switzerland win 4–3 on pens
+  96: { hs: 0, as: 0, aet: true, pens: { a: 4, b: 3 } },
 }

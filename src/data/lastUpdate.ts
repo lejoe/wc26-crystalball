@@ -3,4 +3,4 @@
  * ISO 8601 (UTC). The `update-results` skill rewrites this on every run that
  * writes a result. Shown in the header.
  */
-export const LAST_RESULTS_UPDATE = '2026-07-03T10:59:11Z'
+export const LAST_RESULTS_UPDATE = '2026-07-08T06:32:36Z'
