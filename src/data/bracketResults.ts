@@ -70,4 +70,6 @@ export const BRACKET_RESULTS: Record<number, BracketResult> = {
   95: { hs: 3, as: 2 },
   // R16 #96 — Switzerland (W85, slot a) 0–0 Colombia (W87, slot b), Switzerland win 4–3 on pens
   96: { hs: 0, as: 0, aet: true, pens: { a: 4, b: 3 } },
+  // QF #97 — France (W89, slot a) 2–0 Morocco (W90, slot b)
+  97: { hs: 2, as: 0 },
 }
