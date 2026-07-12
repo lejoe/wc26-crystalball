@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { flagOf } from '../data/groups'
 import { gdOf, pointsOf, type RankedRow } from '../standings'
 import { AnalysisModal } from './AnalysisModal'
+import { JourneyModal } from './JourneyModal'
 import { MatchesPanel } from './MatchesPanel'
 import type { GroupLetter, StatusTone } from '../types'
 import type { QualStatus } from '../scenarios'
@@ -25,17 +26,20 @@ type Props = {
   tones?: Map<string, StatusTone>
   /** Per-team interactive scenario tree, opened in the modal (ready groups only). */
   scenarios?: Record<string, Node>
+  /** Per-team journey tone once the group is finished — opens the journey modal. */
+  journey?: Map<string, StatusTone>
 }
 
-export function GroupTable({ group, rows, complete, realComplete, needsScores, predicted, nextDate, qual, tones, scenarios }: Props) {
+export function GroupTable({ group, rows, complete, realComplete, needsScores, predicted, nextDate, qual, tones, scenarios, journey }: Props) {
   const [showMatches, setShowMatches] = useState(false)
   const now = useNow()
   // The team whose interactive analysis modal is open.
   const [modalTeam, setModalTeam] = useState<string | null>(null)
 
-  // Interactive modal: a team has a trigger when it has both a tone and a tree.
+  // Interactive modal: scenario analysis while the group is in its ready
+  // window, the tournament journey once it is finished.
   const modalTone = (team: string): StatusTone | null =>
-    scenarios?.[team] ? tones?.get(team) ?? null : null
+    scenarios?.[team] ? tones?.get(team) ?? null : journey?.get(team) ?? null
 
   // Teams whose goal difference must be pinned down with an exact score.
   const scoreTeams = complete
@@ -85,7 +89,11 @@ export function GroupTable({ group, rows, complete, realComplete, needsScores, p
                 className={`q-${status}${tone ? ' row-analyzable' : ''}`}
                 role={tone ? 'button' : undefined}
                 tabIndex={tone ? 0 : undefined}
-                aria-label={tone ? `${s.team} — open situation analysis` : undefined}
+                aria-label={
+                  tone
+                    ? `${s.team} — ${scenarios?.[s.team] ? 'open situation analysis' : 'open tournament journey'}`
+                    : undefined
+                }
                 onClick={open}
                 onKeyDown={
                   open
@@ -154,6 +162,9 @@ export function GroupTable({ group, rows, complete, realComplete, needsScores, p
           root={scenarios[modalTeam]}
           onClose={() => setModalTeam(null)}
         />
+      )}
+      {modalTeam && !scenarios?.[modalTeam] && journey?.has(modalTeam) && (
+        <JourneyModal team={modalTeam} group={group} onClose={() => setModalTeam(null)} />
       )}
     </div>
   )

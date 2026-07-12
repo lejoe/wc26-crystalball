@@ -10,8 +10,10 @@ import { GroupTable } from './components/GroupTable'
 import { ThirdPlacePanel } from './components/ThirdPlacePanel'
 import { Bracket } from './components/Bracket'
 import { AnalysisModal } from './components/AnalysisModal'
+import { JourneyModal } from './components/JourneyModal'
 import { TeamSearch, type SearchTeam } from './components/TeamSearch'
 import { analysisReady, groupAnalysisFacts } from './groupAnalysis'
+import { journeyTones } from './teamJourney'
 import { buildGroupScenarios, type Node } from './scenarioTree'
 import type { GroupLetter, StatusTone, TeamStanding } from './types'
 
@@ -28,9 +30,25 @@ const ANALYSIS = (() => {
   return { tones, scenarios }
 })()
 
-// Every team, flagged with whether it has an open situation to analyse.
+// Per-team journey tones for groups whose real results are complete — from that
+// moment on the team board reopens as the tournament-journey view.
+const JOURNEY = (() => {
+  const tones: Partial<Record<GroupLetter, Map<string, StatusTone>>> = {}
+  for (const g of GROUP_LETTERS) {
+    const m = journeyTones(g)
+    if (m) tones[g] = m
+  }
+  return tones
+})()
+
+// Every team, flagged with whether it has a board to open (scenario analysis
+// during the ready window, tournament journey once the group is finished).
 const SEARCH_TEAMS: SearchTeam[] = GROUP_LETTERS.flatMap((g) =>
-  GROUPS[g].map((team) => ({ team, group: g, analyzable: !!ANALYSIS.scenarios[g]?.[team] })),
+  GROUPS[g].map((team) => ({
+    team,
+    group: g,
+    analyzable: !!ANALYSIS.scenarios[g]?.[team] || !!JOURNEY[g]?.has(team),
+  })),
 )
 
 // Dev-only feedback/annotation widget. Lazy + DEV-gated so it is excluded from
@@ -226,6 +244,7 @@ export function App() {
             qual={qualStatus[g]}
             tones={ANALYSIS.tones[g]}
             scenarios={ANALYSIS.scenarios[g]}
+            journey={JOURNEY[g]}
           />
         ))}
       </div>
@@ -303,6 +322,9 @@ export function App() {
           root={searchRoot}
           onClose={() => setSearchTeam(null)}
         />
+      )}
+      {searchTeam && !searchRoot && searchGroup && JOURNEY[searchGroup]?.has(searchTeam) && (
+        <JourneyModal team={searchTeam} group={searchGroup} onClose={() => setSearchTeam(null)} />
       )}
 
       {DevFeedback && (

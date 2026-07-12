@@ -911,7 +911,8 @@ table.standings tr.cut-row td { padding: 0; border-bottom: none; }
 /* Instant candidate tooltip — shows on hovering anywhere on the slot. */
 /* Positioned + shown by Radix HoverCard (portalled); only visuals here. */
 .cand-pop {
-  z-index: 60;
+  /* Above the analysis-modal overlay (z-index 100) so popovers inside it work. */
+  z-index: 110;
   width: max-content;
   max-width: 200px;
   max-height: 260px;
@@ -1084,3 +1085,53 @@ table.standings tr.cut-row td { padding: 0; border-bottom: none; }
 .an2-body { padding: 14px; }
 /* interactive scenario flow provides its own padding; allow it to scroll if tall */
 .an2-body--flow { padding: 0; max-height: min(68vh, 620px); overflow-y: auto; }
+
+/* Tournament-journey modal: group recap + stage-aware mini-bracket. */
+.an2-modal--journey { max-width: 620px; }
+.jr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: min(74vh, 680px);
+  overflow-y: auto;
+}
+.jr-sec-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.jr-recap { font-size: 13px; margin-bottom: 8px; }
+table.standings tr.row-focus td:not(.qcol) { background: rgba(255, 255, 255, 0.055); }
+table.standings tr.row-focus .name { font-weight: 700; }
+.jr-ko-list { display: flex; flex-direction: column; gap: 5px; }
+.jr-ko { display: flex; align-items: baseline; gap: 7px; font-size: 13px; }
+.jr-ko .jr-ko-round {
+  min-width: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.jr-ko.won .jr-ko-res { color: var(--advance-bd); font-weight: 700; }
+.jr-ko.lost .jr-ko-res { color: var(--out); font-weight: 700; }
+.jr-ko .jr-ko-score { font-variant-numeric: tabular-nums; }
+.jr-ko .jr-ko-opp { color: var(--muted); }
+.jr-bracket { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 2px; }
+.jr-step { flex: 1 1 0; min-width: 150px; }
+.jr-step-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+.jr-step .match { width: 100%; }
+.jr-step .match-date { align-items: flex-start; text-align: left; }
+.jr-step .match-date.oneline { justify-content: flex-start; }
+.match .slot.slot-focus .slot-team { font-weight: 800; }
+.match .slot.slot-focus { box-shadow: inset 2px 0 0 var(--accent); }
