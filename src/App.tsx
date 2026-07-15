@@ -6,6 +6,7 @@ import { possibleGroupPositions, qualificationStatus, type QualStatus } from './
 import { effectiveH2H } from './h2h'
 import { useStore } from './store'
 import { LAST_RESULTS_UPDATE } from './data/lastUpdate'
+import logoUrl from './assets/logo.svg'
 import { GroupTable } from './components/GroupTable'
 import { ThirdPlacePanel } from './components/ThirdPlacePanel'
 import { Bracket } from './components/Bracket'
@@ -192,7 +193,10 @@ export function App() {
     <div className="app">
       <header className="app-header">
         <div className="header-lede">
-          <h1>FIFA World Cup 2026 — Crystal Ball</h1>
+          <div className="header-title">
+            <img className="header-logo" src={logoUrl} alt="WC26 crystal ball trophy" />
+            <h1>FIFA World Cup 2026 — Crystal Ball</h1>
+          </div>
           <div className="sub">See where teams stand, open any team's full situation, and explore the scenarios still in play.</div>
         </div>
         <div className="header-side">
