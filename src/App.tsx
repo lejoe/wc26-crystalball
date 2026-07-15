@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { GROUPS, GROUP_LETTERS } from './data/groups'
 import { rankGroup, groupStandings, groupComplete, groupRealComplete, incompleteGoalsTeams, thirdPlaceContenders, pointsOf, gdOf, predictedCount, nextMatchDate, minThirdPlacePoints, type ThirdGroupRow } from './standings'
 import { resolveBracket } from './bracketResolve'
@@ -11,6 +11,8 @@ import { ThirdPlacePanel } from './components/ThirdPlacePanel'
 import { Bracket } from './components/Bracket'
 import { AnalysisModal } from './components/AnalysisModal'
 import { TeamSearch, type SearchTeam } from './components/TeamSearch'
+import { ShareButton } from './components/ShareButton'
+import { consumeSharedLink, hasAnyPicks } from './share'
 import { analysisReady, groupAnalysisFacts } from './groupAnalysis'
 import { buildGroupScenarios, type Node } from './scenarioTree'
 import type { GroupLetter, StatusTone, TeamStanding } from './types'
@@ -64,6 +66,18 @@ export function App() {
   const { predictions, predScores } = state
   const hasGroupPicks = Object.keys(predictions).length > 0 || Object.keys(predScores).length > 0
   const hasBracketPicks = Object.keys(state.bracketPredictions).length > 0
+
+  // Import a shared prediction set from the URL hash (#p=…), once on load.
+  // consumeSharedLink strips the hash immediately, so StrictMode's second
+  // effect run (and any refresh) is a no-op.
+  useEffect(() => {
+    const shared = consumeSharedLink()
+    if (!shared) return
+    const store = useStore.getState()
+    if (!hasAnyPicks(store) || confirm('Replace your predictions with this shared set?')) {
+      store.importPredictions(shared)
+    }
+  }, [])
 
   // Team picked from the header search — opens its situation-analysis popup.
   const [searchTeam, setSearchTeam] = useState<string | null>(null)
@@ -197,6 +211,7 @@ export function App() {
         </div>
         <div className="header-side">
           <TeamSearch teams={SEARCH_TEAMS} onSelect={setSearchTeam} />
+          <ShareButton enabled={hasGroupPicks || hasBracketPicks} />
         </div>
       </header>
 
